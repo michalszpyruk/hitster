@@ -1,10 +1,6 @@
 .env
 .venv/
+.claude/
+.DS_Store
 __pycache__/
 cards.html
-songs.new.csv
-mb_cache.json
-spotify_cache.json
-album_cache.json
-audit.csv
-discogs_cache.json

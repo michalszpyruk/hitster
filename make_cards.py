@@ -117,7 +117,7 @@ def main():
     with open(SRC, encoding='utf-8') as f:
         songs = [r for r in csv.DictReader(f) if r['track_id']]
     if not songs:
-        sys.exit(f'{SRC} has no rows with a track_id -- run fetch_songs.py first.')
+        sys.exit(f'{SRC} has no rows with a track_id.')
 
     pages = [songs[i:i + PER_SHEET] for i in range(0, len(songs), PER_SHEET)]
     if test_only:

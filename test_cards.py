@@ -1,6 +1,6 @@
-"""Checks for the two things that fail silently. Run: python test_cards.py"""
+"""Card layout checks and the deck lock. Run: python test_cards.py"""
+import csv, hashlib, json
 from make_cards import back_order, palette_class, split_year, PALETTES, COLS
-from fetch_songs import flag, norm, artist_matches
 
 
 def test_duplex_alignment():
@@ -18,32 +18,6 @@ def test_duplex_alignment():
                 f'n={n}: card {card} printed at front ({r},{c}) is not behind its own QR')
         assert sorted(x for row in rows for x in row if x is not None) == page, \
             f'n={n}: mirroring lost or duplicated a card'
-
-
-def test_year_flag():
-    # MusicBrainz knows of a 1980 release but the seed claims 1995 -> seed is too late.
-    assert 'YEAR?' in flag(1995, 1980, 'id', True)
-    # MusicBrainz only has a late compilation; that proves nothing, so stay quiet.
-    assert flag(1980, 1991, 'id', True) == ''
-    # Small disagreements are noise (pressing dates slip a year), not errors.
-    assert flag(1983, 1982, 'id', True) == ''
-    # Unresolvable or dubious matches always surface.
-    assert 'NO-SPOTIFY-MATCH' in flag(1980, None, '', False)
-    assert 'FUZZY-TITLE' in flag(1980, None, 'id', False)
-
-
-def test_norm_folds_polish():
-    assert norm('Małgośka') == norm('Malgoska')
-    assert norm('Kocham Cię, Kochanie Moje') == norm('kocham cie kochanie moje')
-
-
-def test_artist_matching():
-    assert artist_matches('Czesław Niemen', 'Niemen')      # Spotify drops the first name
-    assert artist_matches('Maanam', 'MAANAM')
-    assert artist_matches('Kayah i Bregović', 'Kayah')
-    assert not artist_matches('Hey', 'Heyah')              # short names must match exactly
-    assert not artist_matches('Kult', 'Kultura')
-    assert not artist_matches('Republika', 'Perfect')
 
 
 def test_palette_is_stable_and_year_independent():
@@ -77,11 +51,24 @@ def test_unconfirmed_year_marker():
         assert int(y.rstrip('*')) == 1984
 
 
+# sha256 of the sorted track IDs. Printed cards depend on this set.
+LOCKED = 'ff51ff635314743ff57de71e2708946506f69413323c186d7bfad6ebf1f435fb'
+
+
+def test_deck_is_locked():
+    with open('songs.csv', encoding='utf-8') as f:
+        songs = list(csv.DictReader(f))
+    ids = '\n'.join(sorted(s['track_id'] for s in songs))
+    assert hashlib.sha256(ids.encode()).hexdigest() == LOCKED, 'the set of songs changed'
+    with open('docs/deck.json', encoding='utf-8') as f:
+        deck = json.load(f)
+    assert deck == {s['track_id']: {'a': s['artist'], 't': s['title'], 'y': s['year']}
+                    for s in songs}, 'docs/deck.json is stale -- run make_cards.py'
+
+
 if __name__ == '__main__':
     test_unconfirmed_year_marker()
     test_palette_is_stable_and_year_independent()
     test_duplex_alignment()
-    test_year_flag()
-    test_norm_folds_polish()
-    test_artist_matching()
+    test_deck_is_locked()
     print('ok')
