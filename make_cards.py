@@ -92,8 +92,7 @@ body { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; -webkit-prin
                display: flex; align-items: center; justify-content: center; }
 
 /* Back: gradients assigned by track id, all dark enough to carry white text. */
-.back { padding: 5mm; color: #fff; background: #23272e;
-        text-shadow: 0 0.25mm 0.7mm rgba(0,0,0,.5); }
+.back { padding: 5mm; color: #fff; background: #23272e; }
 .back .artist { font-size: 4.2mm; font-weight: 700; text-transform: uppercase;
                 letter-spacing: 0.35mm; line-height: 1.25; margin-bottom: 5mm; }
 .back .year   { font-size: 18mm; font-weight: 800; line-height: 1; letter-spacing: -0.4mm; }
