@@ -1,4 +1,4 @@
-# Hitster PL
+# Polster
 
 A personal-use Hitster clone for Polish music. Printed cards carry a QR code on one side and
 artist, title and year on the other. A phone app scans a card, plays the song through Spotify

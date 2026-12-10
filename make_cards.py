@@ -33,7 +33,7 @@ def front_html(song):
     # stuck in the top-left corner.
     return (f'<div class="card front">'
             f'<div class="qr">{qr.svg_inline(border=0, omitsize=True)}</div>'
-            f'<div class="flag">HITSTER PL</div>'
+            f'<div class="flag">POLSTER</div>'
             f'</div>')
 
 
@@ -122,7 +122,7 @@ def main():
     if test_only:
         pages = pages[:1]
 
-    out = [f'<!doctype html><meta charset="utf-8"><title>Hitster PL</title><style>{CSS}</style>']
+    out = [f'<!doctype html><meta charset="utf-8"><title>Polster</title><style>{CSS}</style>']
     for page in pages:
         out.append('<div class="sheet"><div class="grid">'
                    + ''.join(front_html(s) for s in page) + '</div></div>')
